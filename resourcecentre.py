@@ -26,6 +26,12 @@ def count_available(items):
             count = count + 1
     return count
 
+def print_header(message):
+    print("")
+    print("==============================================")
+    print(message)
+    print("==============================================")
+
 def menu():
     choice = -1
     # valid choices are 0 to 4 (0 = Quit)
@@ -49,13 +55,7 @@ def go():
     while choice != 0:
 
         if choice == 1:
-            print("")
-            print("==============================================")
-            print("Add an item")
-            print("==============================================")
-            print("\nItem types:")
-            print("1. Digital Camera")
-            print("2. Laptop")
+            print_header("Add an item")
             item_type = int(input("Enter option to select item type >"))
             if item_type == 1:
                 tag = input("Enter asset tag >")
@@ -71,10 +71,7 @@ def go():
                 print("Invalid item type.")
 
         elif choice == 2:
-            print("")
-            print("==============================================")
-            print("Display available items")
-            print("==============================================")
+            print_header("Display available items")
             for i in cameras:
                 if i[2] == "Yes":
                     print(i[0], i[1])
@@ -83,10 +80,7 @@ def go():
                     print(i[0], i[1])
 
         elif choice == 3:
-            print("")
-            print("==============================================")
-            print("Loan an item")
-            print("==============================================")
+            print_header("Loan an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
@@ -119,10 +113,7 @@ def go():
                 print("Invalid item type.")
 
         elif choice == 4:
-            print("")
-            print("==============================================")
-            print("Return an item")
-            print("==============================================")
+            print_header("Return an item")
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
